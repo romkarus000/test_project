@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Проекты — WBS Tracker{% endblock %}
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-2xl font-bold mb-4">Проекты</h1>
+    
+    <form method="POST" action="/project/new" class="bg-white p-4 rounded-lg shadow mb-6 flex gap-2">
+        <input type="text" name="name" placeholder="Название проекта" required class="flex-1 border rounded px-3 py-2">
+        <input type="text" name="description" placeholder="Описание" class="flex-1 border rounded px-3 py-2">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Создать</button>
+    </form>
+
+    <div class="grid gap-4">
+        {% for project in projects %}
+        <a href="/project/{{ project.id }}" class="block bg-white p-4 rounded-lg shadow hover:shadow-md transition">
+            <h2 class="text-lg font-semibold">{{ project.name }}</h2>
+            <p class="text-gray-600 text-sm">{{ project.description or 'Без описания' }}</p>
+            <p class="text-xs text-gray-400 mt-1">{{ project.created_at.strftime('%d.%m.%Y') }}</p>
+        </a>
+        {% else %}
+        <p class="text-gray-500">Пока нет проектов. Создайте первый!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
